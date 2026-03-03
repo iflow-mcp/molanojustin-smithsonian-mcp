@@ -17,6 +17,13 @@ from .context import ServerContext
 
 logger = logging.getLogger(__name__)
 
+_global_api_client = None
+
+
+def get_global_api_client():
+    """Get the global API client instance."""
+    return _global_api_client
+
 
 @asynccontextmanager
 async def server_lifespan(
@@ -46,3 +53,25 @@ async def server_lifespan(
         logger.info("Shutting down Smithsonian MCP Server...")
         await api_client.disconnect()
         _global_api_client = None
+
+
+def main():
+    """Entry point for running the server from smithsonian_mcp.server module."""
+    from .app import mcp
+    from .config import Config
+    import sys
+
+    # Check for API key
+    if not Config.validate_api_key():
+        logger.error(
+            "API key not configured. Set SMITHSONIAN_API_KEY environment variable. "
+            "Get your key from https://api.data.gov/signup/"
+        )
+        sys.exit(1)
+
+    # Run the MCP server
+    mcp.run()
+
+
+if __name__ == "__main__":
+    main()

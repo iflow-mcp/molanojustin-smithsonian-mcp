@@ -6,7 +6,7 @@ This module initializes the FastMCP application instance.
 
 from fastmcp import FastMCP
 from .config import Config
-from .server import server_lifespan
+from .lifespan import server_lifespan
 
 
 def create_app() -> FastMCP:

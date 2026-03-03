@@ -1,10 +1,10 @@
 {
-  "name": "@molanojustin/smithsonian-mcp",
+  "name": "@iflow-mcp/molanojustin-smithsonian-mcp",
   "version": "1.2.4",
   "description": "Model Context Protocol (MCP) server for Smithsonian Open Access collections",
   "main": "bin/smithsonian-mcp.js",
   "bin": {
-    "smithsonian-mcp": "bin/smithsonian-mcp.js"
+    "iflow-mcp_molanojustin-smithsonian-mcp": "bin/smithsonian-mcp.js"
   },
   "scripts": {
     "start": "node bin/smithsonian-mcp.js",
